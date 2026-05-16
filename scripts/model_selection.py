@@ -51,95 +51,95 @@ def get_models(cat_cols, cat_dims, num_cols, scale_pos_weight):
         )
 
     models = {
-        "XGBRF": {
+        # "XGBRF": {
+        #     "pipe": make_pipeline(
+        #         XGBRFClassifier(
+        #             random_state=RANDOM_STATE,
+        #             # tree_method="hist",
+        #             n_estimators=100,
+        #             n_jobs=XGB_N_JOBS,
+        #             device=(
+        #                 "mps"
+        #                 if resolve_runtime_devices()["xgb_device"] == "mps"
+        #                 else "cpu"
+        #             ),
+        #             eval_metric="logloss",
+        #         )
+        #     ),
+        #     "params": {
+        #         "features__cat__neural_vec__embedding_dims": [2, 3, 5],
+        #         "features__cat__neural_vec__lr": [0.01, 0.005],
+        #         "features__cat__neural_vec__epochs": [50, 100],
+        #         "clf__n_estimators": [100],
+        #         "clf__max_depth": [3, 5],
+        #         "clf__min_child_weight": [1, 3],
+        #         # colsample_bynode is not available in some xgboost builds.
+        #         "clf__colsample_bytree": [0.7, 1.0],
+        #         "clf__subsample": [0.8],
+        #         # "clf__learning__rate": [0.05, 0.1],
+        #         "clf__scale_pos_weight": [scale_pos_weight, 1.0],
+        #     },
+        # },
+        # "XGB_GradientBoosting": {
+        #     "pipe": make_pipeline(
+        #         XGBClassifier(
+        #             random_state=RANDOM_STATE,
+        #             objective="binary:logistic",
+        #             tree_method="hist",
+        #             eval_metric="logloss",
+        #             n_jobs=XGB_N_JOBS,
+        #         )
+        #     ),
+        #     "params": {
+        #         "features__cat__neural_vec__embedding_dims": [2, 3],
+        #         "features__cat__neural_vec__lr": [0.01, 0.005],
+        #         "features__cat__neural_vec__epochs": [50, 100],
+        #         "clf__n_estimators": [50],  # , 100],
+        #         "clf__max_depth": [3, 5],
+        #         "clf__learning_rate": [0.05, 0.1],
+        #         "clf__min_child_weight": [1, 3],
+        #         "clf__subsample": [0.8],
+        #         "clf__colsample_bytree": [0.8],
+        #         "clf__reg_alpha": [0, 0.1],
+        #         "clf__reg_lambda": [1, 5],
+        #     },
+        # },
+        # "KNN": {
+        #     "pipe": make_pipeline(KNeighborsClassifier()),
+        #     "params": {
+        #         "features__cat__neural_vec__embedding_dims": [2, 3],
+        #         "features__cat__neural_vec__lr": [0.01],
+        #         "features__cat__neural_vec__epochs": [50],
+        #         "clf__n_neighbors": [5, 9, 15],
+        #         "clf__weights": ["uniform", "distance"],
+        #         "clf__metric": ["minkowski"],
+        #         "clf__p": [1, 2],
+        #     },
+        # },
+        "SVM": {
             "pipe": make_pipeline(
-                XGBRFClassifier(
-                    random_state=RANDOM_STATE,
-                    # tree_method="hist",
-                    n_estimators=100,
-                    n_jobs=XGB_N_JOBS,
-                    device=(
-                        "mps"
-                        if resolve_runtime_devices()["xgb_device"] == "mps"
-                        else "cpu"
-                    ),
-                    eval_metric="logloss",
-                )
+                SVC(random_state=RANDOM_STATE, probability=True, cache_size=1000)
             ),
-            #     "params": {
-            #         "features__cat__neural_vec__embedding_dims": [2, 3, 5],
-            #         "features__cat__neural_vec__lr": [0.01, 0.005],
-            #         "features__cat__neural_vec__epochs": [50, 100],
-            #         "clf__n_estimators": [100],
-            #         "clf__max_depth": [3, 5],
-            #         "clf__min_child_weight": [1, 3],
-            #         # colsample_bynode is not available in some xgboost builds.
-            #         "clf__colsample_bytree": [0.7, 1.0],
-            #         "clf__subsample": [0.8],
-            #         # "clf__learning__rate": [0.05, 0.1],
-            #         "clf__scale_pos_weight": [scale_pos_weight, 1.0],
-            #     },
-            # },
-            # "XGB_GradientBoosting": {
-            #     "pipe": make_pipeline(
-            #         XGBClassifier(
-            #             random_state=RANDOM_STATE,
-            #             objective="binary:logistic",
-            #             tree_method="hist",
-            #             eval_metric="logloss",
-            #             n_jobs=XGB_N_JOBS,
-            #         )
-            #     ),
-            #     "params": {
-            #         "features__cat__neural_vec__embedding_dims": [2, 3],
-            #         "features__cat__neural_vec__lr": [0.01, 0.005],
-            #         "features__cat__neural_vec__epochs": [50, 100],
-            #         "clf__n_estimators": [50],  # , 100],
-            #         "clf__max_depth": [3, 5],
-            #         "clf__learning_rate": [0.05, 0.1],
-            #         "clf__min_child_weight": [1, 3],
-            #         "clf__subsample": [0.8],
-            #         "clf__colsample_bytree": [0.8],
-            #         "clf__reg_alpha": [0, 0.1],
-            #         "clf__reg_lambda": [1, 5],
-            #     },
-            # },
-            # "KNN": {
-            #     "pipe": make_pipeline(KNeighborsClassifier()),
-            #     "params": {
-            #         "features__cat__neural_vec__embedding_dims": [2, 3],
-            #         "features__cat__neural_vec__lr": [0.01],
-            #         "features__cat__neural_vec__epochs": [50],
-            #         "clf__n_neighbors": [5, 9, 15],
-            #         "clf__weights": ["uniform", "distance"],
-            #         "clf__metric": ["minkowski"],
-            #         "clf__p": [1, 2],
-            #     },
-            # },
-            "SVM": {
-                "pipe": make_pipeline(
-                    SVC(random_state=RANDOM_STATE, probability=True, cache_size=1000)
-                ),
-                "params": {
-                    "features__cat__neural_vec__embedding_dims": [2],
-                    "features__cat__neural_vec__lr": [0.01],
-                    "features__cat__neural_vec__epochs": [50],
-                    "clf__C": [1, 10],
-                    "clf__kernel": ["rbf"],
-                    "clf__gamma": ["scale", 0.01],
-                },
+            "params": {
+                "features__cat__neural_vec__embedding_dims": [2],
+                "features__cat__neural_vec__lr": [0.01],
+                "features__cat__neural_vec__epochs": [50],
+                "clf__C": [1, 10],
+                "clf__kernel": ["rbf"],
+                "clf__gamma": ["scale", 0.01],
             },
-            # "LogisticRegression": {
-            #     "pipe": make_pipeline(
-            #         LogisticRegression(random_state=RANDOM_STATE, max_iter=10000, tol=1e-3)
-            #     ),
-            #     "params": {
-            #         "features__cat__neural_vec__embedding_dims": [2, 3],
-            #         "features__cat__neural_vec__lr": [0.01],
-            #         "features__cat__neural_vec__epochs": [50],
-            #         "clf__C": [0.1, 0.3, 1.0],
-            #         "clf__solver": ["lbfgs"],  # same as saga...
-            #     },
+        },
+        "LogisticRegression": {
+            "pipe": make_pipeline(
+                LogisticRegression(random_state=RANDOM_STATE, max_iter=10000, tol=1e-3)
+            ),
+            "params": {
+                "features__cat__neural_vec__embedding_dims": [2, 3],
+                "features__cat__neural_vec__lr": [0.01],
+                "features__cat__neural_vec__epochs": [50],
+                "clf__C": [0.1, 0.3, 1.0],
+                "clf__solver": ["lbfgs"],  # same as saga...
+            },
         },
     }
     return models
@@ -242,7 +242,7 @@ def run_grid_search(models, X_train, X_test, y_train, y_test):
                 y_ev = np.asarray(y_ev, dtype=np.int32)
 
                 try:
-                    best_clf.named_steps["clf"].set_params(early_stopping_rounds=20)
+                    # best_clf.named_steps["clf"].set_params(early_stopping_rounds=20)
                     best_clf.named_steps["clf"].fit(
                         X_tr2_tf,
                         y_tr2,

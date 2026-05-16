@@ -33,6 +33,12 @@ RARE_TITLES = {
 
 AGE_LIFE_STAGE_BINS = [0, 5, 12, 18, 35, 60, 100]
 
+FREQUENCY_SPECS = {
+    "PeopleInTicket": ["Ticket"],
+    "ProfileCount": ["Sex", "AgeLifeStage"],
+    "TitlePclassCount": ["Title", "Pclass"],
+}
+
 
 def extract_title(name):
     if pd.isna(name):
@@ -78,6 +84,8 @@ def get_feature_columns(feature_set="legacy-core"):
             "Fare",
             "AgeLifeStage",
             "FareQuartile",
+            "ProfileCount",
+            "TitlePclassCount",
             "FarePerPerson",
             "FamilyCount",
             "IsAlone",
@@ -91,6 +99,8 @@ def get_feature_columns(feature_set="legacy-core"):
             "Fare",
             "AgeLifeStage",
             "FareQuartile",
+            "ProfileCount",
+            "TitlePclassCount",
             "PeopleInTicket",
             "FarePerPerson",
             "FamilyCount",
@@ -143,6 +153,8 @@ def build_features(df, ticket_counts):
         "Fare",
         "FareQuartile",
         "AgeLifeStage",
+        "ProfileCount",
+        "TitlePclassCount",
         "TicketPrefix",
         "Deck",
         "PeopleInTicket",
@@ -153,12 +165,12 @@ def build_features(df, ticket_counts):
         "IsAlone",
         "Sex",
     ]
-    missing_counts = df[engineered_cols].isnull().sum()
-    if missing_counts.sum() > 0:
-        print("Missing values in engineered features:")
-        print(missing_counts[missing_counts > 0])
-    else:
-        print("No missing values in engineered features")
+    # missing_counts = df[engineered_cols].isnull().sum()
+    # if missing_counts.sum() > 0:
+    #     print("Missing values in engineered features:")
+    #     print(missing_counts[missing_counts > 0])
+    # else:
+    #     print("No missing values in engineered features")
 
     return df
 
@@ -168,18 +180,18 @@ def fit_category_maps(train_df, cat_cols):
     cat_dims = []
     for col in cat_cols:
         uniques = sorted(train_df[col].astype(str).unique().tolist())
-        cat_maps[col] = {value: idx for idx, value in enumerate(uniques)}
-        cat_dims.append(len(uniques) + 1)
+        cat_maps[col] = {"Unknown": 0}
+        cat_maps[col].update(
+            {value: idx + 1 for idx, value in enumerate(uniques) if value != "Unknown"}
+        )
+        cat_dims.append(len(cat_maps[col]))
     return cat_maps, cat_dims
 
 
 def apply_category_maps(df, cat_cols, cat_maps):
     encoded = df.copy()
     for col in cat_cols:
-        unknown_idx = len(cat_maps[col])
-        encoded[col] = (
-            encoded[col].astype(str).map(cat_maps[col]).fillna(unknown_idx).astype(int)
-        )
+        encoded[col] = encoded[col].astype(str).map(cat_maps[col]).fillna(0).astype(int)
     return encoded
 
 
@@ -191,10 +203,35 @@ def count_unknown_categories(df, cat_cols, cat_maps):
     return counts
 
 
+def fit_frequency_maps(df, frequency_specs):
+    frequency_maps = {}
+    for feature_name, cols in frequency_specs.items():
+        key_series = df[cols].astype(str).agg("||".join, axis=1)
+        frequency_maps[feature_name] = key_series.value_counts().to_dict()
+    return frequency_maps
+
+
+def apply_frequency_maps(df, frequency_specs, frequency_maps):
+    enriched = df.copy()
+    for feature_name, cols in frequency_specs.items():
+        if feature_name not in frequency_maps:
+            enriched[feature_name] = 1
+            continue
+        key_series = enriched[cols].astype(str).agg("||".join, axis=1)
+        enriched[feature_name] = (
+            key_series.map(frequency_maps[feature_name]).fillna(1).astype(int)
+        )
+    return enriched
+
+
 def prepare_titanic_split(X_train_raw, X_test_raw, feature_set="legacy-core"):
     ticket_counts = X_train_raw["Ticket"].value_counts()
     X_train_feat = build_features(X_train_raw, ticket_counts)
     X_test_feat = build_features(X_test_raw, ticket_counts)
+
+    frequency_maps = fit_frequency_maps(X_train_feat, FREQUENCY_SPECS)
+    X_train_feat = apply_frequency_maps(X_train_feat, FREQUENCY_SPECS, frequency_maps)
+    X_test_feat = apply_frequency_maps(X_test_feat, FREQUENCY_SPECS, frequency_maps)
 
     cat_cols, num_cols = get_feature_columns(feature_set)
     X_train_sel = X_train_feat[cat_cols + num_cols].copy()
@@ -210,6 +247,7 @@ def prepare_titanic_split(X_train_raw, X_test_raw, feature_set="legacy-core"):
         {
             "feature_set": feature_set,
             "ticket_counts": ticket_counts,
+            "frequency_maps": frequency_maps,
             "cat_cols": cat_cols,
             "num_cols": num_cols,
             "cat_maps": cat_maps,
@@ -220,6 +258,11 @@ def prepare_titanic_split(X_train_raw, X_test_raw, feature_set="legacy-core"):
 
 def transform_external_titanic(df, preprocess_state):
     engineered = build_features(df, preprocess_state["ticket_counts"])
+    engineered = apply_frequency_maps(
+        engineered,
+        FREQUENCY_SPECS,
+        preprocess_state.get("frequency_maps", {}),
+    )
     selected = engineered[
         preprocess_state["cat_cols"] + preprocess_state["num_cols"]
     ].copy()
