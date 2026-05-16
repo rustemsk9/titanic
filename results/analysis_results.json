@@ -1,0 +1,170 @@
+{
+  "timestamp": "2026-05-16T16:41:17.406314",
+  "best_model": "SVM",
+  "best_test_accuracy": 0.8324022346368715,
+  "models": {
+    "XGB_GradientBoosting": {
+      "best_cv_score": 0.7867065595406618,
+      "train_accuracy": 0.8876404494382022,
+      "test_accuracy": 0.7877094972067039,
+      "overfit_gap": 0.09993095223149828,
+      "training_time_s": 527.6,
+      "best_params": {
+        "clf__colsample_bytree": 0.8,
+        "clf__learning_rate": 0.1,
+        "clf__max_depth": 5,
+        "clf__min_child_weight": 1,
+        "clf__n_estimators": 50,
+        "clf__reg_alpha": 0.1,
+        "clf__reg_lambda": 5,
+        "clf__subsample": 0.8,
+        "features__cat__neural_vec__embedding_dims": 3,
+        "features__cat__neural_vec__epochs": 100,
+        "features__cat__neural_vec__lr": 0.01
+      },
+      "needs_scaling": false
+    },
+    "SVM": {
+      "best_cv_score": 0.758535904934822,
+      "train_accuracy": 0.8314606741573034,
+      "test_accuracy": 0.8324022346368715,
+      "overfit_gap": -0.0009415604795680599,
+      "training_time_s": 6.12,
+      "best_params": {
+        "clf__C": 10,
+        "clf__gamma": 0.01,
+        "clf__kernel": "rbf",
+        "features__cat__neural_vec__embedding_dims": 2,
+        "features__cat__neural_vec__epochs": 50,
+        "features__cat__neural_vec__lr": 0.01
+      },
+      "needs_scaling": true
+    }
+  },
+  "best_params": {
+    "clf__C": 10,
+    "clf__gamma": 0.01,
+    "clf__kernel": "rbf",
+    "features__cat__neural_vec__embedding_dims": 2,
+    "features__cat__neural_vec__epochs": 50,
+    "features__cat__neural_vec__lr": 0.01
+  },
+  "test_accuracy": 0.8324022346368715,
+  "confusion_matrix": [
+    [
+      99,
+      11
+    ],
+    [
+      19,
+      50
+    ]
+  ],
+  "class_labels": [
+    0,
+    1
+  ],
+  "learning_curve": {
+    "train_sizes": [
+      56,
+      113,
+      170,
+      227,
+      284,
+      341,
+      398,
+      455,
+      512,
+      569
+    ],
+    "train_scores_mean": [
+      0.7873015873015873,
+      0.7453333333333334,
+      0.7546999112966535,
+      0.7577377765271052,
+      0.7561797441123772,
+      0.7685322487581538,
+      0.7681310354504982,
+      0.7677686386863903,
+      0.769463056159754,
+      0.7722991544175144
+    ],
+    "train_scores_std": [
+      0.05079365079365079,
+      0.04066666666666667,
+      0.006782749405547316,
+      0.011621626419461378,
+      0.01515462868847826,
+      0.023791808064577872,
+      0.016636706733062282,
+      0.014025473577126494,
+      0.0035333749908708707,
+      0.004113686793267221
+    ],
+    "val_scores_mean": [
+      0.7044455725987437,
+      0.6997234376684369,
+      0.7146503855250409,
+      0.7381278144239689,
+      0.7540830130063296,
+      0.7518809028809028,
+      0.7588257585866403,
+      0.746710155527641,
+      0.7532605020455488,
+      0.7514476544942527
+    ],
+    "val_scores_std": [
+      0.04123445394202919,
+      0.04506092179042284,
+      0.03605772765593433,
+      0.05413689373539468,
+      0.03886272472516555,
+      0.03717876939271135,
+      0.033198640026643925,
+      0.032326827852904395,
+      0.021554550119761443,
+      0.02039990831908631
+    ]
+  },
+  "test_probabilities": {
+    "shape": [
+      179,
+      2
+    ],
+    "mean_per_class": [
+      0.6280749453021821,
+      0.3719250546978178
+    ]
+  },
+  "feature_selection": {
+    "variance_threshold": {
+      "threshold": null,
+      "dropped_cols": []
+    },
+    "mutual_information": {},
+    "chi2_scores": {}
+  },
+  "final_feature_count": 11,
+  "final_features": [
+    "Title",
+    "TicketPrefix",
+    "Embarked",
+    "Sex",
+    "Age",
+    "Fare",
+    "AgeLifeStage",
+    "FareQuartile",
+    "FarePerPerson",
+    "FamilyCount",
+    "IsAlone"
+  ],
+  "test_csv_predictions": {
+    "confidence_stats": {
+      "mean": 0.8221838493145894,
+      "min": 0.5082786122237324,
+      "max": 0.9992157545964419,
+      "std": 0.07050649213955049
+    },
+    "num_samples": 418
+  }
+}

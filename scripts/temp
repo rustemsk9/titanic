@@ -1,0 +1,13 @@
+Raw Train: (712, 11), Raw Test: (179, 11)
+Processed Train: (712, 9), Processed Test: (179, 9)
+
+============================================================
+  Training: XGBRF
+============================================================
+Fitting 5 folds for each of 96 candidates, totalling 480 fits
+  Best CV accuracy:   0.8344
+  Train accuracy:     0.8708
+  Test accuracy:      0.7989
+  Overfit gap:        +0.0719
+  Training time:      63.9s
+  Best params: {'clf__colsample_bynode': 1.0, 'clf__max_depth': 5, 'clf__min_child_weight': 1, 'clf__n_estimators': 100, 'clf__subsample': 0.8, 'features__cat__neural_vec__embedding_dims': 3, 'features__cat__neural_vec__epochs': 50, 'features__cat__neural_vec__lr': 0.005}

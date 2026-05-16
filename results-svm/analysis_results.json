@@ -1,0 +1,219 @@
+{
+  "timestamp": "2026-05-09T17:10:56.906265",
+  "best_model": "SVM",
+  "best_test_accuracy": 0.8379888268156425,
+  "models": {
+    "XGBRF": {
+      "best_cv_score": 0.8399684822220033,
+      "train_accuracy": 0.8553370786516854,
+      "test_accuracy": 0.7988826815642458,
+      "overfit_gap": 0.0564543970874396,
+      "training_time_s": 236.82,
+      "best_params": {
+        "clf__colsample_bytree": 0.7,
+        "clf__max_depth": 5,
+        "clf__min_child_weight": 3,
+        "clf__n_estimators": 100,
+        "clf__subsample": 0.8,
+        "features__cat__neural_vec__embedding_dims": 2,
+        "features__cat__neural_vec__epochs": 100,
+        "features__cat__neural_vec__lr": 0.005
+      },
+      "needs_scaling": false
+    },
+    "XGB_GradientBoosting": {
+      "best_cv_score": 0.8357726780261991,
+      "train_accuracy": 0.8904494382022472,
+      "test_accuracy": 0.8100558659217877,
+      "overfit_gap": 0.08039357228045951,
+      "training_time_s": 653.33,
+      "best_params": {
+        "clf__colsample_bytree": 0.8,
+        "clf__learning_rate": 0.05,
+        "clf__max_depth": 5,
+        "clf__min_child_weight": 1,
+        "clf__n_estimators": 50,
+        "clf__reg_alpha": 0.1,
+        "clf__reg_lambda": 1,
+        "clf__subsample": 0.8,
+        "features__cat__neural_vec__embedding_dims": 2,
+        "features__cat__neural_vec__epochs": 100,
+        "features__cat__neural_vec__lr": 0.005
+      },
+      "needs_scaling": false
+    },
+    "KNN": {
+      "best_cv_score": 0.8089825667290457,
+      "train_accuracy": 0.8216292134831461,
+      "test_accuracy": 0.8268156424581006,
+      "overfit_gap": -0.005186428974954471,
+      "training_time_s": 35.91,
+      "best_params": {
+        "clf__metric": "minkowski",
+        "clf__n_neighbors": 15,
+        "clf__p": 2,
+        "clf__weights": "uniform",
+        "features__cat__neural_vec__embedding_dims": 2,
+        "features__cat__neural_vec__epochs": 50,
+        "features__cat__neural_vec__lr": 0.01
+      },
+      "needs_scaling": true
+    },
+    "SVM": {
+      "best_cv_score": 0.823943661971831,
+      "train_accuracy": 0.8342696629213483,
+      "test_accuracy": 0.8379888268156425,
+      "overfit_gap": -0.003719163894294164,
+      "training_time_s": 8.37,
+      "best_params": {
+        "clf__C": 1,
+        "clf__gamma": "scale",
+        "clf__kernel": "rbf",
+        "features__cat__neural_vec__embedding_dims": 2,
+        "features__cat__neural_vec__epochs": 50,
+        "features__cat__neural_vec__lr": 0.01
+      },
+      "needs_scaling": true
+    },
+    "LogisticRegression": {
+      "best_cv_score": 0.8174234216487737,
+      "train_accuracy": 0.8258426966292135,
+      "test_accuracy": 0.8379888268156425,
+      "overfit_gap": -0.01214613018642896,
+      "training_time_s": 9.15,
+      "best_params": {
+        "clf__C": 1.0,
+        "clf__solver": "lbfgs",
+        "features__cat__neural_vec__embedding_dims": 2,
+        "features__cat__neural_vec__epochs": 50,
+        "features__cat__neural_vec__lr": 0.01
+      },
+      "needs_scaling": true
+    }
+  },
+  "best_params": {
+    "clf__C": 1,
+    "clf__gamma": "scale",
+    "clf__kernel": "rbf",
+    "features__cat__neural_vec__embedding_dims": 2,
+    "features__cat__neural_vec__epochs": 50,
+    "features__cat__neural_vec__lr": 0.01
+  },
+  "test_accuracy": 0.8379888268156425,
+  "confusion_matrix": [
+    [
+      99,
+      11
+    ],
+    [
+      18,
+      51
+    ]
+  ],
+  "class_labels": [
+    0,
+    1
+  ],
+  "learning_curve": {
+    "train_sizes": [
+      56,
+      113,
+      170,
+      227,
+      284,
+      341,
+      398,
+      455,
+      512,
+      569
+    ],
+    "train_scores_mean": [
+      0.8142857142857143,
+      0.8300884955752214,
+      0.8188235294117646,
+      0.836123348017621,
+      0.8274647887323944,
+      0.8334310850439882,
+      0.8356783919597989,
+      0.836923076923077,
+      0.834375,
+      0.8351493848857645
+    ],
+    "train_scores_std": [
+      0.05714285714285716,
+      0.031858407079645976,
+      0.006859943405700329,
+      0.004316281485080483,
+      0.010680106259227523,
+      0.012769232291540892,
+      0.005860253160648523,
+      0.0048947379013890135,
+      0.00078125,
+      0.004068835466710104
+    ],
+    "val_scores_mean": [
+      0.7725499852260416,
+      0.7921895006402049,
+      0.7795134443021767,
+      0.7978233034571063,
+      0.811878262582488,
+      0.8133064118979612,
+      0.8244952230867725,
+      0.8160543681670444,
+      0.8132571653698413,
+      0.8174431202600217
+    ],
+    "val_scores_std": [
+      0.025396957378523644,
+      0.018530269065517087,
+      0.027471607960412738,
+      0.02506174347504986,
+      0.026572086771243196,
+      0.03185637583140951,
+      0.02030926819659213,
+      0.016945769683116074,
+      0.019616271325872663,
+      0.01565736032727285
+    ]
+  },
+  "test_probabilities": {
+    "shape": [
+      179,
+      2
+    ],
+    "mean_per_class": [
+      0.6203913235636248,
+      0.3796086764363751
+    ]
+  },
+  "feature_selection": {
+    "variance_threshold": {
+      "threshold": null,
+      "dropped_cols": []
+    },
+    "mutual_information": {},
+    "chi2_scores": {}
+  },
+  "final_feature_count": 9,
+  "final_features": [
+    "Title",
+    "TicketPrefix",
+    "Embarked",
+    "Sex",
+    "Age",
+    "Fare",
+    "FarePerPerson",
+    "FamilyCount",
+    "IsAlone"
+  ],
+  "test_csv_predictions": {
+    "predictions_labeled": [],
+    "confidence_stats": {
+      "mean": 0.8192197513383883,
+      "min": 0.5,
+      "max": 0.9432189990544707,
+      "std": 0.06904467971228753
+    },
+    "num_samples": 418
+  }
+}
